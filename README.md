@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Daymark Task Manager
 
 Daymark is a same-origin ASP.NET Core web application with a responsive vanilla HTML/CSS/JavaScript client, JWT authentication, Entity Framework Core, and MySQL persistence. The API scopes every task and category query to the authenticated account. No demo tasks are seeded.
@@ -103,3 +104,7 @@ wwwroot/            Dashboard, authentication/profile screens, CSS, and JavaScri
 ## Validation Notes
 
 The frontend scripts are checked with `node --check`. Run `dotnet build` and `dotnet ef database update` after installing the .NET SDK and configuring MySQL. Then use Swagger and the browser UI to test registration/login, task and category CRUD, filtering, and password recovery. A live API/database integration test requires the local .NET SDK, MySQL server, and SMTP settings described above.
+=======
+# task-to-do-manager
+A modern Task and To-Do Manager built using C#, ASP.NET Core Web API, and MySQL. This application helps users organize daily tasks, set priorities, manage deadlines, track progress, and improve productivity through a clean and user-friendly interface. 🚀
+>>>>>>> f0961e535b5cb9f1f06a20c168ae4060772b157a
