@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile settings | Daymark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css"><script src="/assets/profile.js" defer></script>
+</head>
+<body class="app-body">
+  <main class="main-area" style="width:100%;margin:0">
+    <header class="topbar"><a class="brand" href="/"><span class="brand-mark">d</span><span>daymark</span></a><a class="button button-outline" href="/">← Back to tasks</a></header>
+    <section class="page-content profile-layout"><a class="profile-back" href="/">← Workspace</a><p class="eyebrow">YOUR ACCOUNT</p><h1>Profile settings</h1><p class="welcome-date">Manage the details connected to your account.</p>
+      <form class="profile-form" id="profile-form" novalidate><label class="field-label" for="profile-name">Name <span>*</span></label><input class="text-input" id="profile-name" name="name" minlength="2" maxlength="120" required><label class="field-label" for="profile-email">Email address <span>*</span></label><input class="text-input" id="profile-email" name="email" type="email" maxlength="254" required><p class="auth-message" id="profile-message" role="status" hidden></p><button class="button button-primary" id="profile-save" type="submit">Save changes</button></form>
+      <div class="auth-links"><button class="link-button" id="change-password-button" type="button">Change password</button><button class="button button-quiet" id="profile-logout" type="button">Log out</button></div>
+    </section>
+  </main>
+  <dialog class="modal modal-small" id="password-dialog">
+    <form id="password-form" novalidate>
+      <div class="modal-heading"><div><p class="eyebrow">ACCOUNT SECURITY</p><h2>Change password</h2></div><button class="icon-button close-modal" type="button" data-close="password-dialog" aria-label="Close">×</button></div>
+      <label class="field-label" for="current-password">Current password</label><input class="text-input" id="current-password" type="password" autocomplete="current-password" required>
+      <label class="field-label" for="new-password">New password</label><input class="text-input" id="new-password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+      <label class="field-label" for="confirm-new-password">Confirm new password</label><input class="text-input" id="confirm-new-password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+      <p class="password-hint">At least 10 characters, with upper and lower case letters and a number.</p>
+      <p class="form-error" id="password-form-error" role="alert" hidden></p>
+      <div class="modal-actions"><button class="button button-outline" type="button" data-close="password-dialog">Cancel</button><button class="button button-primary" id="password-save" type="submit">Update password</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

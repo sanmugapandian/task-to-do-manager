@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Daymark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css"><script src="/assets/auth.js" defer></script>
+</head>
+<body class="auth-body" data-auth-page="login">
+  <main class="auth-shell">
+    <aside class="auth-aside"><a class="brand" href="/"><span class="brand-mark">d</span><span>daymark</span></a><div class="auth-aside-copy"><p class="eyebrow">A CALMER WAY TO GET THINGS DONE</p><h1>Make room for what matters.</h1><p>Gather your plans, give them a little structure, and move through the day one thoughtful step at a time.</p></div><div class="auth-aside-foot">Your work, in good order.</div></aside>
+    <section class="auth-panel"><div class="auth-form-wrap"><a class="brand auth-mobile-brand" href="/"><span class="brand-mark">d</span><span>daymark</span></a><p class="eyebrow">WELCOME BACK</p><h2 class="auth-title">Sign in to Daymark</h2><p class="auth-subtitle">Pick up where you left off.</p>
+      <form class="auth-form" id="auth-form" novalidate><label class="field-label" for="email">Email address</label><input class="text-input" id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"><label class="field-label" for="password">Password</label><input class="text-input" id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your password"><button class="button button-primary" type="submit" id="submit-button">Sign in</button><p class="auth-message" id="auth-message" role="alert" hidden></p></form>
+      <div class="auth-links"><a href="/forgot-password.html">Forgot password?</a><span>New here? <a href="/register.html">Create an account</a></span></div>
+    </div></section>
+  </main>
+</body>
+</html>

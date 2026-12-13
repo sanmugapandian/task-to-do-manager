@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account | Daymark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css"><script src="/assets/auth.js" defer></script>
+</head>
+<body class="auth-body" data-auth-page="register">
+  <main class="auth-shell">
+    <aside class="auth-aside"><a class="brand" href="/"><span class="brand-mark">d</span><span>daymark</span></a><div class="auth-aside-copy"><p class="eyebrow">START WITH A CLEAR PAGE</p><h1>Small steps make a good day.</h1><p>Set up your space and keep the important things close. Your tasks stay yours, always.</p></div><div class="auth-aside-foot">A little progress adds up.</div></aside>
+    <section class="auth-panel"><div class="auth-form-wrap"><a class="brand auth-mobile-brand" href="/"><span class="brand-mark">d</span><span>daymark</span></a><p class="eyebrow">YOUR WORKSPACE STARTS HERE</p><h2 class="auth-title">Create your account</h2><p class="auth-subtitle">A few details, then you're ready to go.</p>
+      <form class="auth-form" id="auth-form" novalidate><label class="field-label" for="name">Your name</label><input class="text-input" id="name" name="name" autocomplete="name" minlength="2" maxlength="120" required placeholder="First and last name"><label class="field-label" for="email">Email address</label><input class="text-input" id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"><label class="field-label" for="password">Password</label><input class="text-input" id="password" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required placeholder="Create a strong password"><p class="password-hint">At least 10 characters, with upper and lower case letters and a number.</p><button class="button button-primary" type="submit" id="submit-button">Create account</button><p class="auth-message" id="auth-message" role="alert" hidden></p></form>
+      <div class="auth-links"><span>Already have an account? <a href="/login.html">Sign in</a></span></div>
+    </div></section>
+  </main>
+</body>
+</html>

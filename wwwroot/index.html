@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <title>Daymark | Task manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="Daymark home"><span class="brand-mark">d</span><span>daymark</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-link is-active" data-view="dashboard"><span class="nav-icon">◫</span>Dashboard</button>
+        <button class="nav-link" data-view="tasks"><span class="nav-icon">☷</span>My tasks<span class="nav-count" id="nav-task-count">0</span></button>
+        <button class="nav-link" data-view="today"><span class="nav-icon">◷</span>Today</button>
+        <button class="nav-link" data-view="upcoming"><span class="nav-icon">▦</span>Upcoming</button>
+        <button class="nav-link" data-view="completed"><span class="nav-icon">✓</span>Completed</button>
+        <button class="nav-link" data-view="categories"><span class="nav-icon">◇</span>Categories</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link" href="/profile.html"><span class="nav-icon">⚙</span>Settings</a>
+        <button class="nav-link" id="logout-button"><span class="nav-icon">↪</span>Log out</button>
+        <div class="sidebar-user">
+          <div class="avatar" id="sidebar-avatar">D</div>
+          <div class="sidebar-user-copy"><strong id="sidebar-name">Your account</strong><span id="sidebar-email">Signed in</span></div>
+          <a class="user-more" href="/profile.html" aria-label="Open profile">···</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menu-button" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="view-breadcrumb">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search tasks" aria-label="Search tasks"><kbd>⌘ K</kbd></label>
+          <button class="icon-button notification-button" id="notifications-button" aria-label="Show overdue tasks" title="Overdue tasks"><span>♧</span><i id="notification-dot" hidden></i></button>
+          <a class="top-avatar" href="/profile.html" id="header-avatar" aria-label="Your profile">D</a>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <div class="welcome-row">
+          <div><p class="eyebrow" id="today-label">YOUR DAY, IN FOCUS</p><h1 id="welcome-heading">A little progress adds up.</h1><p class="welcome-date" id="current-date"></p></div>
+          <button class="button button-primary" id="add-task-button"><span class="button-plus">+</span> Add new task</button>
+        </div>
+
+        <section class="stats-grid" aria-label="Task summary">
+          <button class="stat-card stat-total" data-stat-view="tasks"><span class="stat-top"><span>Total tasks</span><span class="stat-symbol">☷</span></span><strong id="stat-total">—</strong><span class="stat-foot">Across your workspace</span></button>
+          <button class="stat-card stat-pending" data-stat-view="pending"><span class="stat-top"><span>Pending</span><span class="stat-symbol">◷</span></span><strong id="stat-pending">—</strong><span class="stat-foot">Ready when you are</span></button>
+          <button class="stat-card stat-progress" data-stat-view="progress"><span class="stat-top"><span>In progress</span><span class="stat-symbol">↗</span></span><strong id="stat-progress">—</strong><span class="stat-foot">Things are moving</span></button>
+          <button class="stat-card stat-completed" data-stat-view="completed"><span class="stat-top"><span>Completed</span><span class="stat-symbol">✓</span></span><strong id="stat-completed">—</strong><span class="stat-foot">Nice work, keep going</span></button>
+        </section>
+
+        <section class="task-section" id="task-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">YOUR WORK</p><h2 id="list-heading">All tasks</h2></div>
+            <div class="list-tools">
+              <button class="button button-quiet" id="manage-categories-button"><span>◇</span> Manage categories</button>
+              <button class="button button-primary button-compact" id="add-task-button-secondary"><span class="button-plus">+</span> Add task</button>
+            </div>
+          </div>
+          <div class="filter-bar" id="filter-bar">
+            <label class="filter-select"><span>Status</span><select id="status-filter"><option value="">All statuses</option><option value="Pending">Pending</option><option value="InProgress">In progress</option><option value="Completed">Completed</option></select></label>
+            <label class="filter-select"><span>Priority</span><select id="priority-filter"><option value="">All priorities</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></label>
+            <label class="filter-select"><span>Category</span><select id="category-filter"><option value="">All categories</option></select></label>
+            <label class="filter-select sort-select"><span>Sort by</span><select id="sort-filter"><option value="due">Due date</option><option value="created">Recently added</option></select></label>
+            <label class="overdue-filter"><input type="checkbox" id="overdue-filter"><span class="checkmark"></span>Overdue</label>
+          </div>
+          <div class="task-list-wrap">
+            <div class="list-loading" id="list-loading"><span class="spinner"></span> Loading your tasks…</div>
+            <div class="task-list" id="task-list" aria-live="polite"></div>
+            <div class="empty-state" id="empty-state" hidden><div class="empty-art">✳</div><h3 id="empty-heading">A clear page is a good place to start.</h3><p id="empty-copy">Add a task when something comes to mind.</p><button class="button button-primary" id="empty-add-button">Create a task</button></div>
+            <div class="error-state" id="list-error" hidden><h3>We couldn't load your tasks</h3><p id="error-copy">Check your connection and try again.</p><button class="button button-outline" id="retry-button">Try again</button></div>
+          </div>
+          <div class="list-footer"><span id="list-result-count">0 tasks</span><span><span class="status-pip"></span> Synced with your account</span></div>
+        </section>
+
+        <section class="category-section" id="category-section" hidden>
+          <div class="section-heading"><div><p class="eyebrow">KEEP THINGS ORGANIZED</p><h2>Your categories</h2></div><button class="button button-primary" id="add-category-button"><span class="button-plus">+</span> New category</button></div>
+          <div class="category-grid" id="category-grid"></div>
+          <div class="empty-state" id="category-empty" hidden><div class="empty-art">◇</div><h3>No categories yet</h3><p>Create a category to group related work.</p><button class="button button-primary" id="category-empty-add">Create a category</button></div>
+        </section>
+
+        <footer class="page-footer"><span>Made for steady progress.</span><span>Daymark <span id="footer-year"></span></span></footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="task-dialog">
+    <form id="task-form" method="dialog" novalidate>
+      <div class="modal-heading"><div><p class="eyebrow">TASK DETAILS</p><h2 id="task-dialog-title">New task</h2></div><button class="icon-button close-modal" type="button" data-close="task-dialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="task-id">
+      <label class="field-label" for="task-title">Task name <span>*</span></label><input class="text-input" id="task-title" name="title" maxlength="180" required placeholder="What needs to get done?">
+      <label class="field-label" for="task-description">Description</label><textarea class="text-input textarea-input" id="task-description" name="description" maxlength="4000" rows="3" placeholder="Add a few details (optional)"></textarea>
+      <div class="form-grid">
+        <label><span class="field-label">Category</span><select class="text-input" id="task-category"><option value="">No category</option></select></label>
+        <label><span class="field-label">Priority</span><select class="text-input" id="task-priority"><option value="Low">Low</option><option value="Medium" selected>Medium</option><option value="High">High</option></select></label>
+        <label><span class="field-label">Due date</span><input class="text-input" id="task-due" type="date"></label>
+        <label><span class="field-label">Status</span><select class="text-input" id="task-status"><option value="Pending">Pending</option><option value="InProgress">In progress</option><option value="Completed">Completed</option></select></label>
+      </div>
+      <p class="form-error" id="task-form-error" role="alert" hidden></p>
+      <div class="modal-actions"><button class="button button-outline" type="button" data-close="task-dialog">Cancel</button><button class="button button-primary" type="submit" id="task-save-button">Save task</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-small" id="category-dialog">
+    <form id="category-form" method="dialog" novalidate>
+      <div class="modal-heading"><div><p class="eyebrow">CATEGORIES</p><h2 id="category-dialog-title">New category</h2></div><button class="icon-button close-modal" type="button" data-close="category-dialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="category-id">
+      <label class="field-label" for="category-name">Category name <span>*</span></label><input class="text-input" id="category-name" maxlength="60" required placeholder="e.g. Personal">
+      <p class="form-error" id="category-form-error" role="alert" hidden></p>
+      <div class="modal-actions"><button class="button button-outline" type="button" data-close="category-dialog">Cancel</button><button class="button button-primary" type="submit" id="category-save-button">Save category</button></div>
+    </form>
+  </dialog>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
